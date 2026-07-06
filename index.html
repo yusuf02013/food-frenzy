@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Frenzy Delivery</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff9eb;
+      color: #333;
+    }
+
+    header {
+      background: #f2c94c;
+      color: #111;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .logo svg {
+      width: 72px;
+      height: 72px;
+    }
+
+    .logo-text {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 28px auto;
+      padding: 0 20px 48px;
+    }
+
+    .menu-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 28px;
+      min-height: 320px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      margin: 0 0 14px;
+      font-size: 1.5rem;
+    }
+
+    .card p,
+    .card ul {
+      margin: 0 0 18px;
+      opacity: 0.9;
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    .card ul {
+      padding-left: 18px;
+    }
+
+    .card ul li {
+      margin-bottom: 8px;
+    }
+
+    .card .price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .card button {
+      margin-top: auto;
+      padding: 14px 18px;
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      background: #f2994a;
+      color: #fff;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .card button:hover {
+      background: #d87e2b;
+    }
+
+    .order-panel {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+    }
+
+    .order-box, .delivery-box {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .order-box h2, .delivery-box h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f1f1f1;
+      padding: 14px 0;
+    }
+
+    .order-item:last-child {
+      border-bottom: none;
+    }
+
+    .order-item span {
+      font-weight: 700;
+    }
+
+    .summary {
+      margin-top: 18px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 999px;
+      background: #27ae60;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin: 36px auto 10px;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 860px) {
+      .order-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .logo-img {
+      border-radius: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img class="logo-img" src="food frenzy.png" alt="Food Frenzy logo" style="width: 72px; height: 72px;" style="border-radius: 100%;" />
+      <div>
+        <div class="logo-text">Food Frenzy</div>
+        <p class="subtitle">Fast delivery, fresh flavor, happy meals.</p>
+      </div>
+    </div>
+    <p>Order online and enjoy delivery from your favorite food truck-style menu.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2 style="margin-bottom: 18px; font-size: 1.6rem;">Menu</h2>
+      <div class="menu-grid">
+        <div class="card">
+          <h3>Suya</h3>
+          <p>Spicy grilled beef skewers served with onions, tomatoes and yaji spice. Classic street-style suya.</p>
+          <div class="price">₦2,500</div>
+          <button type="button" data-name="Suya" data-price="2500">Add to order</button>
+        </div>
+        <div class="card">
+          <h3>Small Chops Platter</h3>
+          <p>Assorted fried snacks perfect for sharing. Includes:</p>
+          <ul>
+            <li>Samosas</li>
+            <li>Spring rolls</li>
+            <li>Puff-puff</li>
+            <li>Chicken bites</li>
+          </ul>
+          <div class="price">₦3,000</div>
+          <button type="button" data-name="Small Chops Platter" data-price="3000">Add to order</button>
+        </div>
+        <div class="card">
+          <h3>Natural Drink (Zobo)</h3>
+          <p>Refreshing homemade zobo made from hibiscus, lightly sweetened and chilled — a natural favorite.</p>
+          <div class="price">₦1,500</div>
+          <button type="button" data-name="Natural Drink (Zobo)" data-price="1500">Add to order</button>
+        </div>
+        <div class="card">
+          <h3>Carbonated Drinks (Assorted)</h3>
+          <p>Cold carbonated beverages — Coca‑Cola, Fanta, Sprite, Pepsi and more. Choose your favorite.</p>
+          <div class="price">₦600</div>
+          <button type="button" data-name="Carbonated Drink (Assorted)" data-price="600">Add to order</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="order-panel">
+      <div class="order-box">
+        <h2>Your Order</h2>
+        <div id="order-items">
+          <p style="opacity: .8;">No items added yet. Tap a menu button to build your delivery order.</p>
+        </div>
+        <div class="summary">Total: <span id="total">₦0</span></div>
+      </div>
+
+      <div class="delivery-box">
+        <h2>Delivery Details</h2>
+        <form id="delivery-form">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your full name" required />
+
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" placeholder="Phone number" required />
+
+          <label for="address">Delivery Address</label>
+          <textarea id="address" name="address" placeholder="Street, city, instructions" required></textarea>
+
+          <label for="notes">Special Instructions</label>
+          <textarea id="notes" name="notes" placeholder="Leave extra napkins, no onions, etc."></textarea>
+ 
+          <button class="submit-btn" type="submit">Subcmit Order</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Free delivery for orders over ₦12,500. Local delivery available in your neighborhood. Contact us at (555) 123-4567. Email: <a href="mailto:mosopeamoo@gmail.com">mosopeamoo@gmail.com</a></p>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.card button');
+    const orderItems = document.getElementById('order-items');
+    const totalSpan = document.getElementById('total');
+    const form = document.getElementById('delivery-form');
+
+    let cart = [];
+
+    function formatPrice(value) {
+      return '₦' + Math.round(value).toLocaleString();
+    }
+
+    function updateOrderDisplay() {
+      if (cart.length === 0) {
+        orderItems.innerHTML = '<p style="opacity: .8;">No items added yet. Tap a menu button to build your delivery order.</p>';
+        totalSpan.textContent = formatPrice(0);
+        return;
+      }
+
+      orderItems.innerHTML = cart.map(item => `
+        <div class="order-item">
+          <span>${item.name}</span>
+          <span>${formatPrice(item.price)}</span>
+        </div>
+      `).join('');
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      totalSpan.textContent = formatPrice(total);
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const name = button.dataset.name;
+        const price = parseFloat(button.dataset.price);
+        cart.push({ name, price });
+        updateOrderDisplay();
+      });
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (cart.length === 0) {
+        alert('Please add at least one menu item before submitting your order.');
+        return;
+      }
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+      // Build email body
+      const itemsList = cart.map(i => `${i.name} — ${formatPrice(i.price)}`).join('\n');
+      const subject = `New Food Frenzy order from ${name}`;
+      const body = `Order from: ${name}\nPhone: ${phone}\nAddress: ${address}\n\nItems:\n${itemsList}\n\nSpecial instructions:\n${notes || '-'}\n\nTotal: ${formatPrice(total)}`;
+
+      // Open user's email client addressed to the provided email
+      const mailto = `mailto:yusufyaqub011@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+
+      // Reset local state
+      form.reset();
+      cart = [];
+      updateOrderDisplay();
+    });
+  </script>
+</body>
+</html>
